@@ -1,0 +1,79 @@
+# kilo-map MID360 LIO configuration for agt_navigation_v2
+# This file follows the kilo-map YAML schema with V2 naming conventions.
+
+# Topics — remapped via launch file to V2 namespace
+lidar_topic: /agt/sensors/lidar/custom_filtered
+imu_topic: /agt/sensors/imu/data
+
+# Sensor Mode
+sensor_type: LIO
+
+# Initialization (Require stationary state at the beginning)
+gravity: 9.81
+init_type: 2
+
+# Extrinsic: rigid body transform from LiDAR frame to IMU frame (T_I_L)
+# BUNKER MID360 extrinsic — same direction as FAST-LIVO2 config
+extrinsic_T: [ -0.011, -0.02329, 0.04412 ]
+extrinsic_R: [ 1, 0, 0,
+               0, 1, 0,
+               0, 0, 1]
+
+# Lidar Common
+lidar_type: 5                    # Livox
+time_scale: 1e-9                 # Livox uses nanosecond timestamps
+min_range: 0.5                   # match agt_sensor_adapters blind filter
+max_range: 150.0
+filter_num: 1
+voxel_grid_resolution: 0.5
+voxel_grid_mode: 1               # RandomPerVoxelQuota
+voxel_grid_target_num: 3000
+voxel_grid_overshoot: 1.5
+
+# Voxel Map
+ndt_enable: true
+p2plane_enable: true
+voxel_size: 0.5
+beam_err: 0.1
+dept_err: 0.04
+voxel_max_num: 50
+planar_ratio: 0.1
+planar_thickness: 0.1
+nearby_type: 0
+capacity: 300000
+ndt_min_points: 5
+
+# Backend
+kf_trans_threshold: 0.3
+kf_degree_threshold: 10.0
+kf_max_num_submap: 20
+kf_max_dist_submap: 5.0
+
+# Loop closure
+loop_closure_enable: true
+loop_search_radius: 10.0
+loop_min_id_separation: 50
+loop_icp_max_corr_dist: 4.0
+loop_icp_max_iterations: 20
+loop_icp_fitness_threshold: 0.7
+loop_verify_max_attempts: 1
+loop_kiss_matcher_enabled: false
+loop_kiss_refine_min_id_gap: 100
+loop_kiss_inliers_threshold: 40
+loop_kiss_use_quatro: true
+
+# Eskf cov/noise
+enable_second_step_eskf: true
+ieskf_max_iterations: 3
+
+imu_acc_meas_noise: 0.1
+imu_gyr_meas_noise: 0.01
+p2plane_kernel_threshold: 3.0
+ndt_kernel_threshold: 5.0
+
+# V2 frame conventions — these replace the hardcoded "camera_init" / "base"
+odom_frame: odom
+base_frame: base_footprint
+
+# Runtime temp directory (relative to package root or absolute)
+temp_result_save_folder: temp

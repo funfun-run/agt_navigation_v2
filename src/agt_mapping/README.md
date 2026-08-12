@@ -1,12 +1,27 @@
 # agt_mapping
 
-隔离 FAST-LIVO2 等后端并输出统一接口：
+隔离 FAST-LIVO2 与 kilo-map（legkilo）等后端并输出统一接口：
 
 - `/agt/mapping/odometry`：`odom` 下的 `base_footprint` 里程计。
 - `/agt/mapping/registered_points`：注册点云。
 - `/agt/mapping/registered_points_lidar`：供射线地图使用的当前帧雷达坐标点云。
 
-FAST-LIVO2 的正常 MID360 输入为 `/agt/sensors/lidar/custom_filtered`。该 topic 由
+## 后端切换
+
+通过 launch 参数 `mapping_backend` 选择建图后端：
+
+```bash
+# FAST-LIVO2（默认）
+ros2 launch agt_bringup mapping_mode.launch.py mapping_backend:=fast_livo
+
+# kilo-map
+ros2 launch agt_bringup mapping_mode.launch.py mapping_backend:=legkilo
+```
+
+kilo-map（legkilo）基于两阶段 ESKF + 混合特征高斯体素地图 + Ceres 因子图回环优化，
+详见 [`third_party/README.md`](../../third_party/README.md#legkilo-kilo-map)。
+
+## FAST-LIVO2
 `agt_livox_self_filter` 从保留的原始 `/agt/sensors/lidar/custom` 生成，因此车体点不会
 进入 FAST-LIVO2 配准、局部体素地图或本次会话生成的 PCD；后置
 `agt_perception/local_obstacle_filter` 仍继续保护 Nav2 障碍输入。

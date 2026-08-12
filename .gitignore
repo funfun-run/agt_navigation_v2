@@ -43,3 +43,7 @@ runtime/config/
 
 # OS
 .DS_Store
+
+# kilo-map runtime temp files
+third_party/legkilo/result/
+third_party/legkilo/logs/

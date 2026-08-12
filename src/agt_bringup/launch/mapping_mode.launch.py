@@ -95,6 +95,11 @@ def generate_launch_description():
             DeclareLaunchArgument("can_interface", default_value="can0"),
             DeclareLaunchArgument("start_rviz", default_value="true"),
             DeclareLaunchArgument(
+                "mapping_backend",
+                default_value="fast_livo",
+                description="SLAM backend: fast_livo (default) or legkilo",
+            ),
+            DeclareLaunchArgument(
                 "start_octomap_projection",
                 default_value="true",
                 description="Start the bounded-rate full-map OctoMap projection",
@@ -145,6 +150,24 @@ def generate_launch_description():
                         "lidar_self_filter_params_file"
                     ),
                 },
+                IfCondition(
+                    PythonExpression(["'", LaunchConfiguration("mapping_backend"), "' == 'fast_livo'"])
+                ),
+            ),
+            include(
+                "agt_mapping",
+                "kilo_map_mapping.launch.py",
+                {
+                    "use_sim_time": use_sim_time,
+                    "platform_profile": LaunchConfiguration("platform_profile"),
+                    "start_lidar_self_filter": LaunchConfiguration("start_lidar_self_filter"),
+                    "lidar_self_filter_params_file": LaunchConfiguration(
+                        "lidar_self_filter_params_file"
+                    ),
+                },
+                IfCondition(
+                    PythonExpression(["'", LaunchConfiguration("mapping_backend"), "' == 'legkilo'"])
+                ),
             ),
             include(
                 "agt_map_processing",

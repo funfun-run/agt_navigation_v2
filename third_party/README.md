@@ -113,3 +113,19 @@ Vikit 已随主仓库构建，不再由 `nav_dependencies.repos` 导入，也不
 
 完整导入、rosdep、构建及版本核验流程见
 [`docs/development/coverage_dependencies.md`](../docs/development/coverage_dependencies.md)。
+
+## legkilo (kilo-map)
+
+- 来源：https://github.com/ouguangjun/kilo-map.git
+- 作者：Ou Guangjun
+- 目录：third_party/legkilo
+- 上游许可证：MIT，见 legkilo/LICENSE
+- 本地调整：
+  - 添加 `LEGKILO_USE_KINEMATICS` CMake 选项（默认 OFF），使 `unitree_legged_msgs` 成为可选依赖
+  - 使用 `#ifdef LEGKILO_USE_KINEMATICS` 包裹 kinematics 相关代码路径
+  - 添加可配置 frame 名参数（`odom_frame`、`base_frame`），支持 V2 命名契约
+  - `lidar_topic` / `imu_topic` 支持 ROS 参数覆盖 YAML，launch 文件可切换输入话题
+  - 以上修改均保持向后兼容
+- 构建：在 src/ 创建 symlink src/legkilo -> ../third_party/legkilo，colcon build 即可
+- 适配器 kilo_map_adapter.py 与 launch 文件位于 src/agt_mapping/
+- 通过 mapping_backend:=legkilo 参数切换后端
