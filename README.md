@@ -883,3 +883,7 @@ ros2 action send_goal --feedback /agt/coverage/execute \
 执行期间持续观察 `/agt/coverage/task_status`、`/agt/safety/status`、定位、CAN 和实际车体；任何
 异常先按硬件急停，再调用 `set_motion_enabled=false`。结束后正常 `Ctrl+C` 关闭总控，等待 bag
 元数据写完，将 bag、Git commit、地图哈希、参数快照和现场记录保存到 `runtime/results/`。
+
+## License / 许可证
+
+Project-owned original material: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE-MITNC-1.0). See [license scope](LICENSE-SCOPE.md) for exclusions, third-party terms, and prior grants. The existing Apache-2.0 LICENSE for upstream material remains unchanged.

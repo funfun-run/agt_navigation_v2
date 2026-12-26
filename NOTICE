@@ -10,3 +10,7 @@ third_party/, external dependency workspaces, generated build products,
 runtime datasets, maps, model weights, firmware, or other separately marked
 material. See THIRD_PARTY_NOTICES.md and the license files shipped with each
 component.
+
+For copyright-controlled, original fork-specific contributions in new releases,
+see LICENSE-MITNC-1.0 and LICENSE-SCOPE.md. Prior Apache-2.0 grants and all
+upstream and third-party licenses remain unaffected.

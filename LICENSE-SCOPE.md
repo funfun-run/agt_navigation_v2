@@ -1,0 +1,7 @@
+# License scope
+
+The original MIT + NO CLAUDE License (MITNC-1.0, SPDX `LicenseRef-MITNC-1.0`) is provided in [LICENSE-MITNC-1.0](LICENSE-MITNC-1.0), based on the [original version](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE).
+
+This fork's original, copyright-controlled contributions (as distinct from material inherited from `Aldoubt/agt_navigation_v2` at the common base commit `7ad0a6bf3ee39ccceb62d7bdc8c9060005f43f49`) are licensed for new releases under MITNC-1.0. The original root Apache-2.0 `LICENSE` remains for the upstream code and material otherwise distributed under Apache-2.0. This is not a relicensing of the upstream project or any of its contributors' upstream code. `third_party/`, external dependencies, imported code, separately licensed material, generated build products, datasets, maps, model weights and firmware retain their own terms; see `NOTICE` and `THIRD_PARTY_NOTICES.md`. Existing Apache-2.0 and other grants remain valid; this notice does not purport to withdraw them.
+
+The license applies only to original work for which the repository's copyright holders have the authority to grant these terms. It does not change third-party terms or revoke permissions already validly granted under earlier licenses. Third-party code, assets, data, models and existing copyright notices retain their own applicable terms. MITNC-1.0 is a custom source-available license, not the OSI-approved MIT license.
